@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dream Builder — Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Dream Builder</h1>
+      <div id="userArea" class="user-area hidden">
+        <span id="userName"></span>
+        <button id="logoutBtn" class="btn ghost">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Auth -->
+      <section id="auth" class="card">
+        <div id="authForms">
+          <div id="loginForm">
+            <h2>Login</h2>
+            <input id="loginEmail" placeholder="Email" type="email" />
+            <input id="loginPwd" placeholder="Password" type="password" />
+            <div class="row">
+              <button id="loginBtn" class="btn">Login</button>
+              <button id="gotoRegister" class="btn ghost">Register</button>
+            </div>
+            <div id="loginMsg" class="small muted"></div>
+          </div>
+
+          <div id="registerForm" class="hidden">
+            <h2>Create account</h2>
+            <input id="regName" placeholder="Your name" />
+            <input id="regEmail" placeholder="Email" type="email" />
+            <input id="regPwd" placeholder="Password (6+ chars)" type="password" />
+            <div class="row">
+              <button id="regBtn" class="btn">Create</button>
+              <button id="gotoLogin" class="btn ghost">Back to login</button>
+            </div>
+            <div id="regMsg" class="small muted"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- App -->
+      <section id="app" class="hidden">
+        <div class="cols">
+          <div class="col">
+            <div class="card">
+              <h3>Add transaction</h3>
+              <div class="row">
+                <select id="txType">
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+                <input id="txAmount" type="number" placeholder="Amount (₹)" />
+              </div>
+              <input id="txCategory" placeholder="Category (Salary, Freelance…)" />
+              <input id="txDate" type="date" />
+              <input id="txNote" placeholder="Note (optional)" />
+              <div class="row">
+                <button id="addTxBtn" class="btn">Add</button>
+                <button id="refreshBtn" class="btn ghost">Refresh</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:12px;">
+              <h3>Transactions</h3>
+              <div id="txList" class="list small muted">Loading…</div>
+            </div>
+          </div>
+
+          <div class="col" style="max-width:380px;">
+            <div class="card">
+              <h3>Goals</h3>
+              <input id="goalName" placeholder="Goal name (e.g. Polo GT)" />
+              <input id="goalAmount" type="number" placeholder="Target amount (₹)" />
+              <input id="goalDate" type="date" />
+              <div class="row">
+                <button id="addGoalBtn" class="btn">Add Goal</button>
+                <button id="calcBtn" class="btn ghost">Suggest plan</button>
+              </div>
+
+              <div style="margin-top:12px;">
+                <h4>Your goals</h4>
+                <div id="goalsList" class="list small muted">Loading…</div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:12px;">
+              <h3>Summary</h3>
+              <div id="summary" class="summary">
+                <div class="tile"><div class="label">Income</div><div id="sumIncome" class="num">₹0</div></div>
+                <div class="tile"><div class="label">Expense</div><div id="sumExpense" class="num">₹0</div></div>
+                <div class="tile"><div class="label">Balance</div><div id="sumBalance" class="num">₹0</div></div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:12px;">
+              <small class="muted">Built with Firebase • Hosted on Netlify</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Firebase config (paste your config into firebase.js) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
